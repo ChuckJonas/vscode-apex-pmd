@@ -35,6 +35,14 @@ fi
 rm -rf "$TARGETDIR"
 mkdir -p "$TARGETDIR"
 ./mvnw --no-transfer-progress clean package -Dpmd.dist.bin.baseDirectory=pmd -Dpmd.version="$VERSION"
-unzip -d "$TARGETDIR/.." -q target/pmd.zip
+if command -v unzip >/dev/null 2>&1; then
+    unzip -d "$TARGETDIR/.." -q target/pmd.zip
+elif command -v 7z >/dev/null 2>&1; then
+    # fallback to 7z if unzip is not available, e.g. GitHub Actions Windows runners
+    7z x "target/pmd.zip" "-o$TARGETDIR/.."
+else
+    echo "Error: neither unzip nor 7z is available on PATH" >&2
+    exit 1
+fi
 echo "$VERSION" > "$TARGETDIR/VERSION"
 npm pkg set config.pmdVersion="$VERSION"
