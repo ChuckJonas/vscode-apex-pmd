@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- build: fall back to 7zip when unzip is not available by @adangel in [#613](https://github.com/ChuckJonas/vscode-apex-pmd/pull/613)
+
 ### New Contributors
 
 **Full Changelog**: https://github.com/ChuckJonas/vscode-apex-pmd/compare/v0.11.1...HEAD
