@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Bump PMD from 7.24.0 to 7.31.0 by @adangel in [#621](https://github.com/ChuckJonas/vscode-apex-pmd/pull/621)
+
 ### Changed
 
 - chore: Enable strict TypeScript checking by @adangel in [#620](https://github.com/ChuckJonas/vscode-apex-pmd/pull/620)

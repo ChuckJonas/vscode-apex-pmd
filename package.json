@@ -223,7 +223,7 @@
     }
   },
   "config": {
-    "pmdVersion": "7.24.0"
+    "pmdVersion": "7.31.0"
   },
   "scripts": {
     "postinstall": "pmd-packager/upgrade.sh",
