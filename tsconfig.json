@@ -6,6 +6,8 @@
     "lib": ["es6"],
     "sourceMap": true,
     "rootDir": ".",
+    "types": ["node", "mocha"],
+    "strict": false,
     "noImplicitAny": true
   },
   "exclude": ["node_modules", ".vscode-test"]
