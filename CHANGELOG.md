@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 ### Changed
+
 - chore: Enable strict TypeScript checking by @adangel in [#620](https://github.com/ChuckJonas/vscode-apex-pmd/pull/620)
 
 ### Deprecated
