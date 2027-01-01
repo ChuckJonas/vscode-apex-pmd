@@ -192,7 +192,7 @@
           },
           "apexPMD.commandBufferSize": {
             "type": "number",
-            "default": "64",
+            "default": 64,
             "description": "Size of buffer used to collect PMD command output (MB), may need to be increased for very large projects",
             "order": 4
           },

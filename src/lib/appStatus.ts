@@ -6,7 +6,7 @@ export class AppStatus implements vscode.Disposable {
   private static readonly APP_IS_OK_ICON = `$(check)`;
   private static readonly APP_HAS_ERR_ICON = `$(alert)`;
 
-  private static _instance: AppStatus = null;
+  private static _instance: AppStatus | undefined;
   private static _appName: string;
   static get _thinkingMsg(): string {
     return `${AppStatus._appName} ${AppStatus.APP_THINKING_ICON}`;

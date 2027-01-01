@@ -57,7 +57,12 @@ export function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push(
     vscode.commands.registerCommand('apex-pmd.runFile', (fileName: string) => {
       if (!fileName) {
-        fileName = vscode.window.activeTextEditor.document.fileName;
+        const editor = vscode.window.activeTextEditor;
+        if (!editor) {
+          vscode.window.showErrorMessage('No active editor found.');
+          return;
+        }
+        fileName = editor.document.fileName;
       }
       pmd.run(fileName, collection);
     })
@@ -85,7 +90,7 @@ export function activate(context: vscode.ExtensionContext) {
 
   if (config.runOnFileOpen) {
     vscode.window.onDidChangeActiveTextEditor((editor) => {
-      if (isSupportedLanguage(editor.document.languageId)) {
+      if (editor && isSupportedLanguage(editor.document.languageId)) {
         return vscode.commands.executeCommand('apex-pmd.runFile', editor.document.fileName, true);
       }
     });

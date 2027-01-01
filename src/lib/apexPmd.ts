@@ -81,7 +81,7 @@ export class ApexPmd {
 
             collection.set(uri, issues);
           } catch (e) {
-            this.outputChannel.error(e);
+            this.outputChannel.error(e instanceof Error ? e : String(e));
           }
         }
       } else {
@@ -185,6 +185,11 @@ export class ApexPmd {
         }
         resolve(stdout);
       });
+      if (!pmdCmd.stdout || !pmdCmd.stderr) {
+        pmdCmd.kill();
+        reject(new Error('Failed to access PMD process output streams.'));
+        return;
+      }
       pmdCmd.stdout.on('data', (m: string) => {
         this.outputChannel.debug('stdout:' + m);
         stdout += m;
