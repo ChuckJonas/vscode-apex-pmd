@@ -62,7 +62,7 @@ suite('Apex PMD Tests', () => {
     pmd
       .run(apexClassFile, collection)
       .then(() => {
-        const errs = collection.get(testApexUri);
+        const errs = collection.get(testApexUri) ?? [];
         assert.strictEqual(errs.length, 1);
         done();
       })
@@ -96,7 +96,7 @@ suite('Apex PMD Tests', () => {
     pmd
       .run(apexClassFile, collection)
       .then(() => {
-        const errs = collection.get(testApexUri);
+        const errs = collection.get(testApexUri) ?? [];
         assert.strictEqual(errs.length, 1);
         assert.strictEqual(errs[0].message, 'Sev 5: Violation... (rule: Test ruleset-MyCustomRule)');
         done();
@@ -130,7 +130,7 @@ suite('Apex PMD Tests', () => {
     pmd
       .run(apexClassFile, collection)
       .then(() => {
-        const errs = collection.get(testApexUri);
+        const errs = collection.get(testApexUri) ?? [];
         assert.strictEqual(errs.length, 1);
 
         const diagnostic = errs[0];
@@ -168,7 +168,7 @@ suite('Apex PMD Tests', () => {
     pmd
       .run(apexClassFile, collection)
       .then(() => {
-        const errs = collection.get(testApexUri);
+        const errs = collection.get(testApexUri) ?? [];
         assert.strictEqual(errs.length, 1);
 
         const diagnostic = errs[0];
@@ -216,7 +216,7 @@ suite('Apex PMD Tests', () => {
     pmd
       .run(apexClassFile, collection)
       .then(() => {
-        const errs = collection.get(testApexUri);
+        const errs = collection.get(testApexUri) ?? [];
         assert.strictEqual(errs.length, 1);
 
         const diagnostic = errs[0];
@@ -267,7 +267,7 @@ suite('Apex PMD Tests', () => {
     pmd
       .run(apexClassFile, collection)
       .then(() => {
-        const errs = collection.get(testApexUri);
+        const errs = collection.get(testApexUri) ?? [];
         assert.strictEqual(errs.length, 1);
 
         const diagnostic = errs[0];
@@ -305,7 +305,7 @@ suite('Apex PMD Tests', () => {
     pmd
       .run(apexClassFile, collection)
       .then(() => {
-        const errs = collection.get(testApexUri);
+        const errs = collection.get(testApexUri) ?? [];
         assert.ok(errs !== undefined);
         assert.strictEqual(errs.length, 2);
 

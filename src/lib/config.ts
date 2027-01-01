@@ -9,24 +9,24 @@ interface ApexRootDirectory {
 }
 
 export class Config {
-  private _rulesetPath: string;
-  public workspaceRootPath: string;
-  public rulesets: string[];
-  public pmdBinPath: string;
-  public priorityErrorThreshold: number;
-  public priorityWarnThreshold: number;
-  public runOnFileOpen: boolean;
-  public runOnFileSave: boolean;
-  public runOnFileChange: boolean;
-  public onFileChangeDebounce: number;
-  public enableCache: boolean;
-  public additionalClassPaths: string[];
-  public commandBufferSize: number;
-  public jrePath: string;
-  public apexRootDirectory: ApexRootDirectory;
-  public enableDebugOutput: boolean;
+  private _rulesetPath!: string;
+  public workspaceRootPath!: string;
+  public rulesets!: string[];
+  public pmdBinPath!: string;
+  public priorityErrorThreshold!: number;
+  public priorityWarnThreshold!: number;
+  public runOnFileOpen!: boolean;
+  public runOnFileSave!: boolean;
+  public runOnFileChange!: boolean;
+  public onFileChangeDebounce!: number;
+  public enableCache!: boolean;
+  public additionalClassPaths!: string[];
+  public commandBufferSize!: number;
+  public jrePath!: string;
+  public apexRootDirectory!: ApexRootDirectory;
+  public enableDebugOutput!: boolean;
 
-  private _ctx: vscode.ExtensionContext;
+  private _ctx!: vscode.ExtensionContext;
 
   public constructor(ctx?: vscode.ExtensionContext) {
     if (ctx) {
@@ -44,22 +44,22 @@ export class Config {
   private readConfig() {
     const config = vscode.workspace.getConfiguration('apexPMD');
     // deprecated setting is left for backward compatibility
-    this._rulesetPath = config.get('rulesetPath');
+    this._rulesetPath = config.get('rulesetPath', '');
     this.workspaceRootPath = getRootWorkspacePath();
-    this.rulesets = config.get('rulesets');
-    this.pmdBinPath = config.get('pmdBinPath');
-    this.priorityErrorThreshold = config.get('priorityErrorThreshold');
-    this.priorityWarnThreshold = config.get('priorityWarnThreshold');
-    this.runOnFileOpen = config.get('runOnFileOpen');
-    this.runOnFileSave = config.get('runOnFileSave');
-    this.runOnFileChange = config.get('runOnFileChange');
-    this.onFileChangeDebounce = config.get('onFileChangeDebounce');
-    this.enableCache = config.get('enableCache');
-    this.additionalClassPaths = config.get('additionalClassPaths');
-    this.commandBufferSize = config.get('commandBufferSize');
-    this.jrePath = config.get('jrePath');
-    this.apexRootDirectory = config.get('apexRootDirectory');
-    this.enableDebugOutput = config.get('enableDebugOutput');
+    this.rulesets = config.get('rulesets', []);
+    this.pmdBinPath = config.get('pmdBinPath', '');
+    this.priorityErrorThreshold = config.get('priorityErrorThreshold', 1);
+    this.priorityWarnThreshold = config.get('priorityWarnThreshold', 3);
+    this.runOnFileOpen = config.get('runOnFileOpen', false);
+    this.runOnFileSave = config.get('runOnFileSave', true);
+    this.runOnFileChange = config.get('runOnFileChange', false);
+    this.onFileChangeDebounce = config.get('onFileChangeDebounce', 3000);
+    this.enableCache = config.get('enableCache', false);
+    this.additionalClassPaths = config.get('additionalClassPaths', []);
+    this.commandBufferSize = config.get('commandBufferSize', 64);
+    this.jrePath = config.get('jrePath', '');
+    this.apexRootDirectory = config.get('apexRootDirectory', { mode: 'off' });
+    this.enableDebugOutput = config.get('enableDebugOutput', false);
   }
 
   public init() {

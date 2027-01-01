@@ -6,5 +6,6 @@
   "search.exclude": {
     "out": true, // set this to false to include "out" folder in search results
     "bin": true
-  }
+  },
+  "js/ts.tsdk.path": "node_modules/typescript/lib"
 }

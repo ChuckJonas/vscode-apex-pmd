@@ -38,7 +38,7 @@ suite('Apex Root Directory related tests', () => {
     pmd
       .run(apexClassFile, collection)
       .then(() => {
-        const errs = collection.get(testApexUri);
+        const errs = collection.get(testApexUri) ?? [];
         assert.strictEqual(errs.length, 1, 'Wrong number of found violations');
         assert.strictEqual(
           errs[0].message,
@@ -75,7 +75,7 @@ suite('Apex Root Directory related tests', () => {
     pmd
       .run(apexClassFile, collection)
       .then(() => {
-        const errs = collection.get(testApexUri);
+        const errs = collection.get(testApexUri) ?? [];
         // we don't detect the violation, as ApexLink is not setup correctly (sfdx-project.json is not used)
         assert.strictEqual(errs.length, 0, 'Wrong number of found violations');
         done();
@@ -116,7 +116,7 @@ suite('Apex Root Directory related tests', () => {
     pmd
       .run(apexClassFile, collection)
       .then(() => {
-        const errs = collection.get(testApexUri);
+        const errs = collection.get(testApexUri) ?? [];
         assert.strictEqual(errs.length, 1, 'Wrong number of found violations');
         assert.strictEqual(
           errs[0].message,
@@ -192,7 +192,7 @@ suite('Apex Root Directory related tests', () => {
     pmd
       .run(apexClassFile, collection)
       .then(() => {
-        const errs = collection.get(testApexUri);
+        const errs = collection.get(testApexUri) ?? [];
         assert.strictEqual(errs.length, 1, 'Wrong number of found violations');
         assert.strictEqual(
           errs[0].message,

@@ -7,7 +7,7 @@
     "sourceMap": true,
     "rootDir": ".",
     "types": ["node", "mocha"],
-    "strict": false,
+    "strict": true,
     "noImplicitAny": true
   },
   "exclude": ["node_modules", ".vscode-test"]
